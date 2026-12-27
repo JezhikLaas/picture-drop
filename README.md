@@ -2,6 +2,20 @@
 
 Foundry VTT v14 module: drag a local image file onto something in your world. It is uploaded and assigned.
 
+> **Status:** pre-release (0.3). Requires Foundry VTT v14. Works with any game system whose sheets use
+> Foundry's standard image fields.
+
+## Installation
+
+In Foundry's setup screen: **Add-on Modules → Install Module**, paste the manifest URL
+of the latest release into the field at the bottom and click **Install**:
+
+```
+https://github.com/JezhikLaas/picture-drop/releases/latest/download/module.json
+```
+
+Then enable **Picture Drop** in your world and log in once as GM.
+
 ## Targets
 
 | Drop on | Effect |
@@ -44,4 +58,30 @@ Only the local data folder is supported.
 
 ## Development
 
-`npm test` runs the unit tests for the pure logic.
+No build step, no runtime dependencies – plain ES modules.
+
+```bash
+git clone https://github.com/JezhikLaas/picture-drop.git
+ln -s "$PWD/picture-drop" <FoundryData>/Data/modules/picture-drop
+npm test        # unit tests for the pure logic (Node ≥ 20)
+```
+
+Architecture and conventions are documented in [CLAUDE.md](CLAUDE.md).
+
+### Releasing
+
+Publish a GitHub release by pushing a tag such as `v0.3.0`. The release workflow runs the tests, writes
+version and URLs into `module.json` and attaches `module.json` and `module.zip` to the release.
+
+## Foundry VTT Hosting
+
+This module is made by the people behind Domla Foundry Hosting:
+[managed Foundry VTT hosting from Germany](https://foundry.domla.de/en) for pen & paper groups.
+No port forwarding, servers in Germany, support in English and German, and 14 days free to try.
+All you need is your own Foundry VTT license. The module does not depend on our hosting.
+
+Auf Deutsch: [Foundry VTT Hosting aus Deutschland](https://foundry.domla.de/)
+
+## License
+
+[MIT](LICENSE) © 2026 Jözhik
