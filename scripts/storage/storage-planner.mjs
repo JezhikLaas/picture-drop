@@ -16,7 +16,7 @@ export class StoragePlanner {
    * @param {import("../targets/drop-target.mjs").DropTarget} target
    * @param {File} file
    * @param {{ask?: boolean}} [options]
-   * @returns {Promise<{folder: string, stem: string, reuse: boolean}|null>} null if cancelled.
+   * @returns {Promise<{folders: string[], stem: string, reuse: boolean}|null>} null if cancelled.
    */
   static async plan(target, file, { ask = false } = {}) {
     const { kind, values, name } = StoragePlanner.describe(target.subject);
@@ -48,7 +48,9 @@ export class StoragePlanner {
     }
 
     const folder = PathRules.resolve(template, values) || PathRules.resolve(config.folder, values);
-    return { folder, stem, reuse: Settings.reuseDuplicates };
+    const fixed = PathRules.resolve(PathRules.fixedPart(config.folder), values);
+    const folders = game.user.isGM ? [folder] : PathRules.candidates(folder, fixed);
+    return { folders, stem, reuse: Settings.reuseDuplicates };
   }
 
   /**

@@ -12,6 +12,10 @@ discussion with the maintainer in German).
   Special cases for a system get their own target class, listed before the generic ones in `DropController`.
 - `file-rules.mjs` stays free of Foundry globals (unit tested).
 - Audio is out of scope.
+- `file-check.mjs` / `image-inspect.mjs` are pure and read only the start of a file. They are convenience,
+  not a security boundary (the server and permissions are).
+- Players cannot create folders (Foundry 14.371): the GM client prepares them, `PathRules.candidates`
+  falls back to parents.
 - Where a file goes is decided only in `storage/storage-planner.mjs`: dialog, then the remembered session
   choice, then the old image's folder, then the world setting. `storage/path-rules.mjs` stays pure.
 - Shift and the dialog are GM only; players follow the configuration.
@@ -23,7 +27,6 @@ discussion with the maintainer in German).
 - Sheets mark their image with `data-edit` (checked in the Daggerheart templates).
 - Sidebar entries carry `data-entry-id`; the canvas element has id `board`.
 - v14: scene background is `scene.initialLevel.background.src`; detached windows fire `openDetachedWindow`.
-- Players may create sub folders when they have upload permission.
 
 ## Possible later work
 

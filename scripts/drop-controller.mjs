@@ -1,5 +1,6 @@
 import { AskNext } from "./ask-next.mjs";
 import { DEFAULT_EXTENSIONS } from "./constants.mjs";
+import { FileCheck } from "./file-check.mjs";
 import { FileRules } from "./file-rules.mjs";
 import { Highlight } from "./highlight.mjs";
 import { Logger } from "./logger.mjs";
@@ -102,6 +103,11 @@ export class DropController {
     if (!target.allowed) return void warn("NotAllowed");
     if (!game.user.can("FILES_UPLOAD")) return void warn("NoUpload");
     try {
+      const refused = await FileCheck.check(file, { isGM: game.user.isGM, ...Settings.limits });
+      if (refused) {
+        const message = game.i18n.format(`PICTURE_DROP.Warning.${refused.problem}`, refused.data ?? {});
+        return void ui.notifications.warn(message);
+      }
       let choice = null;
       if (target.portraitOf && TokenQuestion.applies(target.portraitOf)) {
         choice = await TokenQuestion.ask(target.portraitOf, target.windowId);
@@ -114,7 +120,8 @@ export class DropController {
       const path = await Uploader.upload(file, plan);
       if (choice) await target.applyWithToken(path, choice);
       else await target.apply(path);
-      ui.notifications.info(game.i18n.format("PICTURE_DROP.Done", { file: file.name }));
+      // The stored name is cleaned; the original one is arbitrary text.
+      ui.notifications.info(game.i18n.format("PICTURE_DROP.Done", { file: path.split("/").at(-1) }));
     } catch(err) {
       Logger.error(err);
       ui.notifications.error("PICTURE_DROP.Warning.Failed", { localize: true });

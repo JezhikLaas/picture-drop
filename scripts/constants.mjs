@@ -17,7 +17,9 @@ export const SETTINGS = Object.freeze({
   storage: "storage",
   besideExisting: "besideExisting",
   reuseDuplicates: "reuseDuplicates",
-  alwaysAsk: "alwaysAsk"
+  alwaysAsk: "alwaysAsk",
+  maxMegabytes: "maxMegabytes",
+  maxEdge: "maxEdge"
 });
 
 export const TEMPLATES = Object.freeze({

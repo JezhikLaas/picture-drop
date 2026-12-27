@@ -53,6 +53,25 @@ export class PathRules {
       .join("/");
   }
 
+  /** @returns {string} Leading part of a template which is the same for every drop. */
+  static fixedPart(template) {
+    const parts = String(template).split("/");
+    const stop = parts.findIndex(part => /\{(?!world\})/.test(part));
+    return parts.slice(0, stop < 0 ? parts.length : stop).join("/");
+  }
+
+  /**
+   * Folders to try, best first: players cannot create folders, so fall back to
+   * parents which the GM has prepared.
+   * @param {string} folder
+   * @param {string} fixed  Resolved fixed part of the configured template.
+   * @returns {string[]}
+   */
+  static candidates(folder, fixed) {
+    if (!fixed || !(folder === fixed || folder.startsWith(`${fixed}/`))) return [folder];
+    return PathRules.chain(folder).filter(path => path.length >= fixed.length).reverse();
+  }
+
   /** @returns {string[]} Every folder level of a path, outermost first. */
   static chain(path) {
     const parts = path.split("/");

@@ -33,3 +33,11 @@ test("fingerprint and findDuplicate", () => {
   assert.equal(PathRules.findDuplicate([`f/n-${a}.png`], a, "png"), `f/n-${a}.png`);
   assert.equal(PathRules.findDuplicate([`f/n-${a}.jpg`], a, "png"), null);
 });
+
+test("fixedPart and candidates", () => {
+  assert.equal(PathRules.fixedPart("worlds/{world}/a/{subtype}/x"), "worlds/{world}/a");
+  assert.equal(PathRules.fixedPart("art/x-{user}"), "art");
+  assert.deepEqual(PathRules.candidates("a/b/c/d", "a/b"), ["a/b/c/d", "a/b/c", "a/b"]);
+  assert.deepEqual(PathRules.candidates("own/folder", "a/b"), ["own/folder"]);
+  assert.deepEqual(PathRules.candidates("a/bc", "a/b"), ["a/bc"]);
+});

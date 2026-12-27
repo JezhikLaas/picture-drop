@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1
+
+- Fix: player uploads failed when the sub folder did not exist (players cannot create folders). The GM
+  client now creates known folders; otherwise the upload goes to the parent folder.
+- Limits for file size (50 MB) and image side (16384 px), both configurable.
+- The file content has to be an image matching the extension; SVG uploads are GM only.
+- Messages show the stored file name.
+
 ## 0.3.0
 
 - "Ask on next drop": toggle in the token and tile controls and a freely assignable key (GM).

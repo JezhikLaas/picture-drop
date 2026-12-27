@@ -13,24 +13,38 @@ export class Uploader {
   }
 
   /**
-   * Create the fixed part of all configured folders, so players rarely need to.
+   * GM only: create all folders which can be known in advance, because players
+   * may not create folders (Foundry 14.371).
    * @param {Record<string, {folder: string}>} storage
    */
   static async prepare(storage) {
     if (!game.user.isGM) return;
-    for (const { folder } of Object.values(storage)) {
-      // Everything before the first segment with a per-drop placeholder.
-      const parts = folder.split("/");
-      const stop = parts.findIndex(part => /\{(?!world\})/.test(part));
-      const fixed = parts.slice(0, stop < 0 ? parts.length : stop).join("/");
-      const path = PathRules.resolve(fixed, { world: game.world.id });
-      if (path) await Uploader.ensure(path);
+    const users = game.users.map(user => user.name);
+    const paths = new Set();
+    for (const [kind, { folder }] of Object.entries(storage)) {
+      const documentName = { actor: "Actor", token: "Actor", item: "Item" }[kind];
+      const subtypes = (game.documentTypes[documentName] ?? []).filter(type => type !== "base");
+      // Stop before `{folder}`: sidebar folders are too many and change.
+      const template = folder.split("{folder}")[0];
+      for (const subtype of subtypes.length ? subtypes : [""]) {
+        for (const user of template.includes("{user}") ? users : [""]) {
+          const values = { world: game.world.id, type: kind === "other" ? kind : `${kind}s`, subtype, user };
+          const path = PathRules.resolve(template, values);
+          if (path) paths.add(path);
+        }
+      }
+      const fixed = PathRules.resolve(PathRules.fixedPart(folder), { world: game.world.id });
+      if (fixed) paths.add(fixed);
     }
+    const done = new Set();
+    for (const path of paths) await Uploader.ensure(path, done);
   }
 
   /** Create a folder and its parents. */
-  static async ensure(folder) {
-    for (const path of PathRules.chain(folder)) {
+  static async ensure(folder, done = new Set()) {
+    if (!game.user.isGM) return;
+    for (const path of PathRules.chain(folder).filter(p => !done.has(p))) {
+      done.add(path);
       try {
         await Uploader.#picker.createDirectory(Uploader.#SOURCE, path);
       } catch(err) {
@@ -42,23 +56,32 @@ export class Uploader {
 
   /**
    * @param {File} file
-   * @param {{folder: string, stem: string, reuse: boolean}} plan
+   * @param {{folders: string[], stem: string, reuse: boolean}} plan  Folders, best first.
    * @returns {Promise<string>} Path of the uploaded or reused file.
    */
-  static async upload(file, { folder, stem, reuse }) {
+  static async upload(file, { folders, stem, reuse }) {
     const extension = FileRules.extension(file.name);
-    let suffix = Date.now().toString(36);
-    await Uploader.ensure(folder);
-    if (reuse) {
-      // With the content in the name, equal names always mean equal files.
-      suffix = PathRules.fingerprint(new Uint8Array(await file.arrayBuffer()));
-      const earlier = PathRules.findDuplicate(await Uploader.#list(folder), suffix, extension);
-      if (earlier) return earlier;
-    }
+    // With the content in the name, equal names always mean equal files.
+    const suffix = reuse
+      ? PathRules.fingerprint(new Uint8Array(await file.arrayBuffer()))
+      : Date.now().toString(36);
     const renamed = new File([file], FileRules.fileName(stem, extension, suffix), { type: file.type });
-    const response = await Uploader.#picker.upload(Uploader.#SOURCE, folder, renamed, {}, { notify: false });
-    if (!response?.path) throw new Error(`Upload of "${file.name}" to "${folder}" failed.`);
-    return response.path;
+    let failure;
+    for (const folder of folders) {
+      await Uploader.ensure(folder);
+      if (reuse) {
+        const earlier = PathRules.findDuplicate(await Uploader.#list(folder), suffix, extension);
+        if (earlier) return earlier;
+      }
+      try {
+        const response = await Uploader.#picker.upload(Uploader.#SOURCE, folder, renamed, {}, { notify: false });
+        if (response?.path) return response.path;
+      } catch(err) {
+        failure = err;
+      }
+      Logger.warn(`Upload to "${folder}" failed.`);
+    }
+    throw failure ?? new Error(`Upload of "${file.name}" failed.`);
   }
 
   /** @returns {Promise<string[]>} Files of a folder; empty without browse permission. */

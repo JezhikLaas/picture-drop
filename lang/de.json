@@ -11,7 +11,11 @@
       "NotAllowed": "Picture Drop: Das darfst du nicht ändern.",
       "NoUpload": "Picture Drop: Dir fehlt das Recht, Dateien hochzuladen. Frag deine SL.",
       "OnlyFirst": "Picture Drop: Mehrere Bilder abgelegt, nur das erste wird verwendet.",
-      "Failed": "Picture Drop: Das Bild konnte nicht hochgeladen oder gesetzt werden (Details in der Konsole, F12)."
+      "Failed": "Picture Drop: Das Bild konnte nicht hochgeladen oder gesetzt werden (Details in der Konsole, F12).",
+      "TooLarge": "Picture Drop: Die Datei ist größer als {limit} MB.",
+      "NotAnImage": "Picture Drop: Der Inhalt der Datei ist kein Bild, das zur Endung passt.",
+      "NoSvg": "Picture Drop: SVG-Dateien darf nur die SL hochladen.",
+      "TooManyPixels": "Picture Drop: Das Bild hat {width} × {height} Pixel, erlaubt sind {limit} je Seite."
     },
     "Config": {
       "Title": "Picture Drop: Speicherorte",
@@ -56,6 +60,14 @@
       "alwaysAsk": {
         "Name": "Immer nach Ordner und Name fragen",
         "Hint": "Bei jedem Ablegen fragen (nur SL). Für ein einzelnes Bild gibt es den Knopf in den Token- und Tile-Werkzeugen."
+      },
+      "maxMegabytes": {
+        "Name": "Maximale Dateigröße (MB)",
+        "Hint": "Größere Dateien lehnt Picture Drop ab. 0 = keine Grenze. Foundrys eigener Upload wird dadurch nicht begrenzt."
+      },
+      "maxEdge": {
+        "Name": "Maximale Bildseite (Pixel)",
+        "Hint": "Sehr große Bilder können die Browser der Spieler abstürzen lassen. 0 = keine Grenze."
       }
     },
     "AskNext": {

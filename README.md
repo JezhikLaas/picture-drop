@@ -2,7 +2,7 @@
 
 Foundry VTT v14 module: drag a local image file onto something in your world. It is uploaded and assigned.
 
-> **Status:** pre-release (0.3). Requires Foundry VTT v14. Works with any game system whose sheets use
+> **Status:** pre-release (0.3.1). Requires Foundry VTT v14. Works with any game system whose sheets use
 > Foundry's standard image fields.
 
 ## Installation
@@ -32,6 +32,14 @@ Anywhere else the module does nothing, so it can be used next to DFreds Droppabl
 
 Players can change their own documents only, and need the Foundry permission to upload files
 (*Settings → Configure Permissions → Upload New Files*). By default they do not have it.
+
+## Safety
+
+Picture Drop refuses files that are too large, have too many pixels, are no image, or (for players) are SVG.
+**This protects against mistakes, not against attackers:** anyone with the upload permission can also use
+Foundry's file picker. Give that permission only to people you trust, keep Foundry up to date (14.371 or
+newer) and set an upload limit and a disk quota on the server or reverse proxy.
+Images keep their metadata, which for photos may include the location.
 
 ## Storage
 
@@ -70,7 +78,7 @@ Architecture and conventions are documented in [CLAUDE.md](CLAUDE.md).
 
 ### Releasing
 
-Publish a GitHub release by pushing a tag such as `v0.3.0`. The release workflow runs the tests, writes
+Publish a GitHub release by pushing a tag such as `v0.3.1`. The release workflow runs the tests, writes
 version and URLs into `module.json` and attaches `module.json` and `module.zip` to the release.
 
 ## Foundry VTT Hosting

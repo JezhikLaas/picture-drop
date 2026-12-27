@@ -11,7 +11,11 @@
       "NotAllowed": "Picture Drop: you may not change this.",
       "NoUpload": "Picture Drop: you lack the permission to upload files. Ask your GM.",
       "OnlyFirst": "Picture Drop: several images dropped, only the first one is used.",
-      "Failed": "Picture Drop: the image could not be uploaded or assigned (details in the console, F12)."
+      "Failed": "Picture Drop: the image could not be uploaded or assigned (details in the console, F12).",
+      "TooLarge": "Picture Drop: the file is larger than {limit} MB.",
+      "NotAnImage": "Picture Drop: the content of this file is not an image matching its extension.",
+      "NoSvg": "Picture Drop: only the GM may upload SVG files.",
+      "TooManyPixels": "Picture Drop: the image has {width} × {height} pixels, allowed are {limit} per side."
     },
     "Config": {
       "Title": "Picture Drop: storage",
@@ -56,6 +60,14 @@
       "alwaysAsk": {
         "Name": "Always ask for folder and name",
         "Hint": "Ask on every drop (GM only). For a single drop use the toggle in the token or tile controls."
+      },
+      "maxMegabytes": {
+        "Name": "Maximum file size (MB)",
+        "Hint": "Larger files are refused by Picture Drop. 0 = no limit. This does not limit Foundry's own upload."
+      },
+      "maxEdge": {
+        "Name": "Maximum image side (pixels)",
+        "Hint": "Very large images can crash the players' browsers. 0 = no limit."
       }
     },
     "AskNext": {
