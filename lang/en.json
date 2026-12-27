@@ -1,0 +1,68 @@
+{
+  "PICTURE_DROP": {
+    "Done": "Picture Drop: \"{file}\" uploaded and assigned.",
+    "TokenQuestion": {
+      "Title": "Token image",
+      "Content": "Also use the new image as the token image of {name}? Tokens already placed on a scene stay as they are.",
+      "Portrait": "Portrait only",
+      "Both": "Portrait and token"
+    },
+    "Warning": {
+      "NotAllowed": "Picture Drop: you may not change this.",
+      "NoUpload": "Picture Drop: you lack the permission to upload files. Ask your GM.",
+      "OnlyFirst": "Picture Drop: several images dropped, only the first one is used.",
+      "Failed": "Picture Drop: the image could not be uploaded or assigned (details in the console, F12)."
+    },
+    "Config": {
+      "Title": "Picture Drop: storage",
+      "Open": "Configure storage",
+      "Hint": "Folder and file name per kind of target.",
+      "Folder": "Folder",
+      "Naming": "File name",
+      "Save": "Save",
+      "Defaults": "Show defaults",
+      "Unknown": "Picture Drop: unknown placeholders are ignored: {names}"
+    },
+    "Placeholders": "Placeholders: {world}, {type}, {subtype} (e.g. character), {folder} (sidebar folder), {user}. Empty ones are left out.",
+    "Kind": {
+      "actor": "Actors",
+      "item": "Items",
+      "token": "Tokens",
+      "scene": "Scenes",
+      "tile": "Tiles",
+      "other": "Everything else"
+    },
+    "Naming": {
+      "document": "Name of the document",
+      "original": "Original file name",
+      "custom": "Own name"
+    },
+    "Location": {
+      "Title": "Where to store the image?",
+      "Custom": "Own name",
+      "Remember": "Remember for this session",
+      "Upload": "Upload",
+      "Cancel": "Cancel"
+    },
+    "Settings": {
+      "besideExisting": {
+        "Name": "Store next to the old image",
+        "Hint": "If the replaced image is in one of your own folders (not icons, systems, modules ...), the new one goes there. Otherwise the configured folder is used."
+      },
+      "reuseDuplicates": {
+        "Name": "Reuse identical files",
+        "Hint": "If the target folder already holds a file with the same content uploaded by Picture Drop, it is used instead of uploading again."
+      },
+      "alwaysAsk": {
+        "Name": "Always ask for folder and name",
+        "Hint": "Ask on every drop (GM only). For a single drop use the toggle in the token or tile controls."
+      }
+    },
+    "AskNext": {
+      "Title": "Ask on next drop",
+      "Hint": "Arm before dragging a file: the next image asks for folder and name.",
+      "On": "Picture Drop: the next image will ask for folder and name.",
+      "Off": "Picture Drop: back to the configured folders."
+    }
+  }
+}

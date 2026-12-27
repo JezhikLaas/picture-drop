@@ -1,0 +1,30 @@
+{
+  "id": "picture-drop",
+  "title": "Picture Drop",
+  "description": "Drag a local image file onto a portrait, an image path field, a token, a tile or a sidebar entry: it is uploaded and assigned.",
+  "version": "0.3.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14",
+    "maximum": "14"
+  },
+  "authors": [
+    {
+      "name": "Jözhik"
+    }
+  ],
+  "license": "LICENSE",
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/picture-drop.css"
+  ],
+  "languages": [
+    { "lang": "en", "name": "English", "path": "lang/en.json" },
+    { "lang": "de", "name": "Deutsch", "path": "lang/de.json" }
+  ],
+  "url": "",
+  "manifest": "",
+  "download": ""
+}

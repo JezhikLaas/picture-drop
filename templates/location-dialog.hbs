@@ -1,0 +1,21 @@
+<div class="form-group">
+  <label>{{localize "PICTURE_DROP.Config.Folder"}}</label>
+  <div class="form-fields"><file-picker name="folder" type="folder" value="{{folder}}"></file-picker></div>
+  <p class="hint">→ <span data-preview>{{preview}}</span><br>{{localize "PICTURE_DROP.Placeholders"}}</p>
+</div>
+<div class="form-group">
+  <label>{{localize "PICTURE_DROP.Config.Naming"}}</label>
+  <div class="form-fields">
+    <select name="naming">
+      {{#each namings}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+    </select>
+  </div>
+</div>
+<div class="form-group">
+  <label>{{localize "PICTURE_DROP.Location.Custom"}}</label>
+  <div class="form-fields"><input type="text" name="custom"></div>
+</div>
+<div class="form-group">
+  <label>{{localize "PICTURE_DROP.Location.Remember"}}</label>
+  <div class="form-fields"><input type="checkbox" name="remember" {{#if remember}}checked{{/if}}></div>
+</div>

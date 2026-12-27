@@ -1,0 +1,123 @@
+import { AskNext } from "./ask-next.mjs";
+import { DEFAULT_EXTENSIONS } from "./constants.mjs";
+import { FileRules } from "./file-rules.mjs";
+import { Highlight } from "./highlight.mjs";
+import { Logger } from "./logger.mjs";
+import { TokenQuestion } from "./token-question.mjs";
+import { Settings } from "./settings.mjs";
+import { StoragePlanner } from "./storage/storage-planner.mjs";
+import { Uploader } from "./uploader.mjs";
+import { CanvasTarget } from "./targets/canvas-target.mjs";
+import { DirectoryTarget } from "./targets/directory-target.mjs";
+import { FieldTarget } from "./targets/field-target.mjs";
+import { PortraitTarget } from "./targets/portrait-target.mjs";
+
+/**
+ * Listens for file drags in the capture phase. It only takes over when the
+ * pointer is on a known target; everything else stays with Foundry and other
+ * modules.
+ */
+export class DropController {
+  static #TARGETS = [FieldTarget, PortraitTarget, DirectoryTarget, CanvasTarget];
+
+  #highlight = new Highlight();
+
+  /** True while something inside Foundry is being dragged (which may also carry "Files"). */
+  #internalDrag = false;
+
+  /** @param {Window} win  The main window or a detached one. */
+  listen(win) {
+    const options = { capture: true };
+    win.addEventListener("dragstart", () => this.#internalDrag = true, options);
+    win.addEventListener("dragend", () => this.#reset(), options);
+    win.addEventListener("pointerdown", () => this.#internalDrag = false, options);
+    win.addEventListener("dragenter", event => this.#onOver(event), options);
+    win.addEventListener("dragover", event => this.#onOver(event), options);
+    win.addEventListener("dragleave", event => {
+      if (!event.relatedTarget) this.#highlight.clear();
+    }, options);
+    win.addEventListener("drop", event => this.#onDrop(event), options);
+  }
+
+  #reset() {
+    this.#internalDrag = false;
+    this.#highlight.clear();
+  }
+
+  #isFileDrag(event) {
+    return !this.#internalDrag && !!event.dataTransfer?.types.includes("Files");
+  }
+
+  #resolve(event) {
+    for (const type of DropController.#TARGETS) {
+      const target = type.resolve(event);
+      if (target) return target;
+    }
+    return null;
+  }
+
+  #claim(event) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+
+  #onOver(event) {
+    if (!this.#isFileDrag(event) || !FileRules.mayContainImage(event.dataTransfer.items)) {
+      return this.#highlight.clear();
+    }
+    const target = this.#resolve(event);
+    this.#highlight.show(target?.allowed ? target : null);
+    if (!target) return;
+    this.#claim(event);
+    // Accept even when not allowed, so the drop fires and can explain why. Modifier
+    // keys (Shift) may narrow the allowed effects, a mismatch would cancel the drop.
+    const effects = event.dataTransfer.effectAllowed;
+    event.dataTransfer.dropEffect = ["move", "link"].includes(effects) ? effects : "copy";
+  }
+
+  #onDrop(event) {
+    const isFile = this.#isFileDrag(event);
+    this.#reset();
+    if (!isFile) return;
+    const files = Array.from(event.dataTransfer.files);
+    const allowed = Object.keys(globalThis.CONST?.IMAGE_FILE_EXTENSIONS ?? {});
+    const images = files.filter(f => FileRules.isImage(f, allowed.length ? allowed : DEFAULT_EXTENSIONS));
+    if (!images.length) return;
+    const target = this.#resolve(event);
+    if (!target) return;
+    this.#claim(event);
+    if (images.length > 1) ui.notifications.warn("PICTURE_DROP.Warning.OnlyFirst", { localize: true });
+    this.handle(target, images[0], { ask: event.shiftKey || Settings.alwaysAsk });
+  }
+
+  /**
+   * Check permissions, ask about token and location, upload and assign.
+   * @param {import("./targets/drop-target.mjs").DropTarget} target
+   * @param {File} file
+   * @param {{ask?: boolean}} [options]  Ask the GM for folder and name.
+   * @returns {Promise<void>}
+   */
+  async handle(target, file, { ask = false } = {}) {
+    const warn = key => ui.notifications.warn(`PICTURE_DROP.Warning.${key}`, { localize: true });
+    if (!target.allowed) return void warn("NotAllowed");
+    if (!game.user.can("FILES_UPLOAD")) return void warn("NoUpload");
+    try {
+      let choice = null;
+      if (target.portraitOf && TokenQuestion.applies(target.portraitOf)) {
+        choice = await TokenQuestion.ask(target.portraitOf, target.windowId);
+        if (!choice) return;
+      }
+      // Only now: a refused drop or a dismissed token question keeps the toggle armed.
+      const armed = AskNext.consume();
+      const plan = await StoragePlanner.plan(target, file, { ask: ask || armed });
+      if (!plan) return;
+      const path = await Uploader.upload(file, plan);
+      if (choice) await target.applyWithToken(path, choice);
+      else await target.apply(path);
+      ui.notifications.info(game.i18n.format("PICTURE_DROP.Done", { file: file.name }));
+    } catch(err) {
+      Logger.error(err);
+      ui.notifications.error("PICTURE_DROP.Warning.Failed", { localize: true });
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "PICTURE_DROP": {
+    "Done": "Picture Drop: „{file}“ hochgeladen und gesetzt.",
+    "TokenQuestion": {
+      "Title": "Token-Bild",
+      "Content": "Das neue Bild auch als Token-Bild von {name} verwenden? Bereits platzierte Tokens bleiben unverändert.",
+      "Portrait": "Nur Porträt",
+      "Both": "Porträt und Token"
+    },
+    "Warning": {
+      "NotAllowed": "Picture Drop: Das darfst du nicht ändern.",
+      "NoUpload": "Picture Drop: Dir fehlt das Recht, Dateien hochzuladen. Frag deine SL.",
+      "OnlyFirst": "Picture Drop: Mehrere Bilder abgelegt, nur das erste wird verwendet.",
+      "Failed": "Picture Drop: Das Bild konnte nicht hochgeladen oder gesetzt werden (Details in der Konsole, F12)."
+    },
+    "Config": {
+      "Title": "Picture Drop: Speicherorte",
+      "Open": "Speicherorte einstellen",
+      "Hint": "Ordner und Dateiname je Art des Ziels.",
+      "Folder": "Ordner",
+      "Naming": "Dateiname",
+      "Save": "Speichern",
+      "Defaults": "Standard anzeigen",
+      "Unknown": "Picture Drop: Unbekannte Platzhalter werden ignoriert: {names}"
+    },
+    "Placeholders": "Platzhalter: {world}, {type}, {subtype} (z. B. character), {folder} (Ordner der Seitenleiste), {user}. Leere entfallen.",
+    "Kind": {
+      "actor": "Akteure",
+      "item": "Items",
+      "token": "Tokens",
+      "scene": "Szenen",
+      "tile": "Tiles",
+      "other": "Alles andere"
+    },
+    "Naming": {
+      "document": "Name des Dokuments",
+      "original": "Originaler Dateiname",
+      "custom": "Eigener Name"
+    },
+    "Location": {
+      "Title": "Wohin mit dem Bild?",
+      "Custom": "Eigener Name",
+      "Remember": "Für diese Sitzung merken",
+      "Upload": "Hochladen",
+      "Cancel": "Abbrechen"
+    },
+    "Settings": {
+      "besideExisting": {
+        "Name": "Neben dem alten Bild speichern",
+        "Hint": "Liegt das ersetzte Bild in einem eigenen Ordner (nicht icons, systems, modules ...), kommt das neue dorthin. Sonst gilt der eingestellte Ordner."
+      },
+      "reuseDuplicates": {
+        "Name": "Gleiche Dateien wiederverwenden",
+        "Hint": "Liegt im Zielordner schon eine von Picture Drop hochgeladene Datei mit gleichem Inhalt, wird sie verwendet statt neu hochgeladen."
+      },
+      "alwaysAsk": {
+        "Name": "Immer nach Ordner und Name fragen",
+        "Hint": "Bei jedem Ablegen fragen (nur SL). Für ein einzelnes Bild gibt es den Knopf in den Token- und Tile-Werkzeugen."
+      }
+    },
+    "AskNext": {
+      "Title": "Beim nächsten Ablegen nachfragen",
+      "Hint": "Vor dem Ziehen aktivieren: Beim nächsten Bild wird nach Ordner und Name gefragt.",
+      "On": "Picture Drop: Beim nächsten Bild wird nach Ordner und Name gefragt.",
+      "Off": "Picture Drop: wieder die eingestellten Ordner."
+    }
+  }
+}

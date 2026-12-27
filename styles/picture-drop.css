@@ -1,0 +1,15 @@
+.picture-drop-target {
+  outline: 3px dashed var(--color-warm-2, #ff6400) !important;
+  outline-offset: -3px;
+}
+
+.picture-drop-target-box {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.picture-drop-config {
+  max-height: 70vh;
+  overflow-y: auto;
+}
