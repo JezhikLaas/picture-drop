@@ -6,6 +6,9 @@ export const DEFAULT_EXTENSIONS = Object.freeze([
   "apng", "avif", "bmp", "gif", "jpeg", "jpg", "png", "svg", "tiff", "webp"
 ]);
 
+/** Video formats a browser can play and Foundry accepts for upload. */
+export const VIDEO_EXTENSIONS = Object.freeze(["m4v", "mp4", "ogv", "webm"]);
+
 /** Name of the toggle in the scene controls. */
 export const CONTROL_TOOL = `${MODULE_ID}-ask-next`;
 
@@ -19,6 +22,7 @@ export const SETTINGS = Object.freeze({
   reuseDuplicates: "reuseDuplicates",
   alwaysAsk: "alwaysAsk",
   maxMegabytes: "maxMegabytes",
+  maxVideoMegabytes: "maxVideoMegabytes",
   maxEdge: "maxEdge"
 });
 

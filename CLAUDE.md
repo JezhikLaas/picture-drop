@@ -12,6 +12,8 @@ discussion with the maintainer in German).
   Special cases for a system get their own target class, listed before the generic ones in `DropController`.
 - `file-rules.mjs` stays free of Foundry globals (unit tested).
 - Audio is out of scope.
+- Other modules register targets through `api.registerTarget` (`external-targets.mjs` describes the
+  contract). Keep it compatible. Videos only for targets whose `accepts` names them.
 - `file-check.mjs` / `image-inspect.mjs` are pure and read only the start of a file. They are convenience,
   not a security boundary (the server and permissions are).
 - Players cannot create folders (Foundry 14.371): the GM client prepares them, `PathRules.candidates`

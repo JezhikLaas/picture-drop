@@ -5,6 +5,7 @@
  */
 import { FileRules } from "./file-rules.mjs";
 import { ImageInspect } from "./image-inspect.mjs";
+import { VideoInspect } from "./video-inspect.mjs";
 
 export class FileCheck {
   /**
@@ -13,13 +14,20 @@ export class FileCheck {
    * @param {boolean} limits.isGM
    * @param {number} limits.maxBytes  0 or less: no limit.
    * @param {number} limits.maxEdge   Longest side in pixels; 0 or less: no limit.
-   * @returns {Promise<{problem: "TooLarge"|"NotAnImage"|"NoSvg"|"TooManyPixels", data?: object}|null>}
+   * @param {number} [limits.maxVideoBytes]  Size limit for videos; 0 or less: no limit.
+   * @returns {Promise<{problem: "TooLarge"|"NotAnImage"|"NotAVideo"|"NoSvg"|"TooManyPixels", data?: object}|null>}
    */
-  static async check(file, { isGM, maxBytes, maxEdge }) {
-    if (maxBytes > 0 && file.size > maxBytes) {
-      return { problem: "TooLarge", data: { limit: Math.round(maxBytes / 1024 / 1024) } };
+  static async check(file, { isGM, maxBytes, maxEdge, maxVideoBytes = 0 }) {
+    const isVideo = FileRules.isVideo(file);
+    const limit = isVideo ? maxVideoBytes : maxBytes;
+    if (limit > 0 && file.size > limit) {
+      return { problem: "TooLarge", data: { limit: Math.round(limit / 1024 / 1024) } };
     }
     const head = new Uint8Array(await file.slice(0, ImageInspect.HEAD_BYTES).arrayBuffer());
+    if (isVideo) {
+      const expected = VideoInspect.containerFor(FileRules.extension(file.name));
+      return VideoInspect.inspect(head) === expected ? null : { problem: "NotAVideo" };
+    }
     const image = ImageInspect.inspect(head);
     // The server decides the content type by extension, so SVG and pixel images must not swap names.
     const isSvgName = FileRules.extension(file.name) === "svg";

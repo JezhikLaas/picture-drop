@@ -4,7 +4,7 @@
 import { FileRules } from "../file-rules.mjs";
 
 export class PathRules {
-  static KINDS = Object.freeze(["actor", "item", "token", "scene", "tile", "other"]);
+  static KINDS = Object.freeze(["actor", "item", "token", "scene", "tile", "vision", "other"]);
 
   static NAMINGS = Object.freeze(["document", "original"]);
 
@@ -23,6 +23,7 @@ export class PathRules {
       token: entry("tokens", "document"),
       scene: entry("scenes", "document"),
       tile: entry("tiles", "original"),
+      vision: entry("visions", "original"),
       other: entry("other", "original")
     };
   }

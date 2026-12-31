@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Other modules can register their own drop targets (`api.registerTarget`).
+- Videos (MP4, M4V, WebM, OGV) for targets which ask for them, with their own size limit (200 MB).
+- New storage location "Visions" for Echoes of History.
+
 ## 0.3.1
 
 - Fix: player uploads failed when the sub folder did not exist (players cannot create folders). The GM

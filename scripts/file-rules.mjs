@@ -1,7 +1,7 @@
 /**
  * Pure rules for dropped files. No Foundry globals, so it can be unit tested.
  */
-import { DEFAULT_EXTENSIONS } from "./constants.mjs";
+import { DEFAULT_EXTENSIONS, VIDEO_EXTENSIONS } from "./constants.mjs";
 
 export class FileRules {
   static #TRANSLITERATE = { "ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss" };
@@ -24,13 +24,20 @@ export class FileRules {
     return new Set(allowed).has(FileRules.extension(file?.name));
   }
 
+  /** @returns {boolean} Whether the file is a video, judged by its name. */
+  static isVideo(file) {
+    return VIDEO_EXTENSIONS.includes(FileRules.extension(file?.name));
+  }
+
   /**
    * During `dragover` browsers only reveal the MIME type, sometimes not even that.
    * @param {Iterable<{kind: string, type: string}>} items  `DataTransfer.items`
-   * @returns {boolean} Whether the drag may contain an image file.
+   * @param {string[]} [accepts]  "image" and/or "video".
+   * @returns {boolean} Whether the drag may contain a file of an accepted kind.
    */
-  static mayContainImage(items) {
-    return Array.from(items ?? []).some(i => (i.kind === "file") && (!i.type || i.type.startsWith("image/")));
+  static mayContain(items, accepts = ["image"]) {
+    return Array.from(items ?? []).some(i => (i.kind === "file")
+      && (!i.type || accepts.some(kind => i.type.startsWith(`${kind}/`))));
   }
 
   /**

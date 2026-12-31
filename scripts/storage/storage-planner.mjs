@@ -19,7 +19,7 @@ export class StoragePlanner {
    * @returns {Promise<{folders: string[], stem: string, reuse: boolean}|null>} null if cancelled.
    */
   static async plan(target, file, { ask = false } = {}) {
-    const { kind, values, name } = StoragePlanner.describe(target.subject);
+    const { kind, values, name } = StoragePlanner.describeTarget(target);
     const config = Settings.storage[kind];
     const remembered = game.user.isGM ? StoragePlanner.#remembered.get(kind) : null;
     const beside = Settings.besideExisting ? PathRules.ownFolderOf(target.current) : null;
@@ -51,6 +51,22 @@ export class StoragePlanner {
     const fixed = PathRules.resolve(PathRules.fixedPart(config.folder), values);
     const folders = game.user.isGM ? [folder] : PathRules.candidates(folder, fixed);
     return { folders, stem, reuse: Settings.reuseDuplicates };
+  }
+
+  /**
+   * Like {@link describe}, but targets of other modules name their kind themselves.
+   * @param {{subject?: object, storageKind?: string, folders?: string[]}} target
+   * @returns {{kind: string, name: string, values: object}}
+   */
+  static describeTarget(target) {
+    const described = StoragePlanner.describe(target.subject ?? null);
+    const kind = target.storageKind;
+    if (!PathRules.KINDS.includes(kind)) return described;
+    return {
+      kind,
+      name: described.name,
+      values: { ...described.values, type: `${kind}s`, folder: target.folders ?? described.values.folder }
+    };
   }
 
   /**

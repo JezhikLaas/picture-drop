@@ -26,6 +26,7 @@ export class Settings {
       [SETTINGS.reuseDuplicates]: { ...world, default: true },
       [SETTINGS.alwaysAsk]: { scope: "client", config: true, type: Boolean, default: false },
       [SETTINGS.maxMegabytes]: { ...world, type: Number, default: 50 },
+      [SETTINGS.maxVideoMegabytes]: { ...world, type: Number, default: 200 },
       [SETTINGS.maxEdge]: { ...world, type: Number, default: 16384 }
     })) {
       game.settings.register(MODULE_ID, key, {
@@ -49,10 +50,11 @@ export class Settings {
     return game.settings.get(MODULE_ID, SETTINGS.reuseDuplicates);
   }
 
-  /** @returns {{maxBytes: number, maxEdge: number}} */
+  /** @returns {{maxBytes: number, maxVideoBytes: number, maxEdge: number}} */
   static get limits() {
     return {
       maxBytes: game.settings.get(MODULE_ID, SETTINGS.maxMegabytes) * 1024 * 1024,
+      maxVideoBytes: game.settings.get(MODULE_ID, SETTINGS.maxVideoMegabytes) * 1024 * 1024,
       maxEdge: game.settings.get(MODULE_ID, SETTINGS.maxEdge)
     };
   }

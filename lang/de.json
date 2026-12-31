@@ -10,12 +10,13 @@
     "Warning": {
       "NotAllowed": "Picture Drop: Das darfst du nicht ändern.",
       "NoUpload": "Picture Drop: Dir fehlt das Recht, Dateien hochzuladen. Frag deine SL.",
-      "OnlyFirst": "Picture Drop: Mehrere Bilder abgelegt, nur das erste wird verwendet.",
-      "Failed": "Picture Drop: Das Bild konnte nicht hochgeladen oder gesetzt werden (Details in der Konsole, F12).",
+      "OnlyFirst": "Picture Drop: Mehrere Dateien abgelegt, nur die erste wird verwendet.",
+      "Failed": "Picture Drop: Die Datei konnte nicht hochgeladen oder gesetzt werden (Details in der Konsole, F12).",
       "TooLarge": "Picture Drop: Die Datei ist größer als {limit} MB.",
       "NotAnImage": "Picture Drop: Der Inhalt der Datei ist kein Bild, das zur Endung passt.",
       "NoSvg": "Picture Drop: SVG-Dateien darf nur die SL hochladen.",
-      "TooManyPixels": "Picture Drop: Das Bild hat {width} × {height} Pixel, erlaubt sind {limit} je Seite."
+      "TooManyPixels": "Picture Drop: Das Bild hat {width} × {height} Pixel, erlaubt sind {limit} je Seite.",
+      "NotAVideo": "Picture Drop: Der Inhalt der Datei ist kein Video, das zur Endung passt."
     },
     "Config": {
       "Title": "Picture Drop: Speicherorte",
@@ -34,6 +35,7 @@
       "token": "Tokens",
       "scene": "Szenen",
       "tile": "Tiles",
+      "vision": "Visionen (Echoes of History)",
       "other": "Alles andere"
     },
     "Naming": {
@@ -42,7 +44,7 @@
       "custom": "Eigener Name"
     },
     "Location": {
-      "Title": "Wohin mit dem Bild?",
+      "Title": "Wohin mit der Datei?",
       "Custom": "Eigener Name",
       "Remember": "Für diese Sitzung merken",
       "Upload": "Hochladen",
@@ -62,12 +64,16 @@
         "Hint": "Bei jedem Ablegen fragen (nur SL). Für ein einzelnes Bild gibt es den Knopf in den Token- und Tile-Werkzeugen."
       },
       "maxMegabytes": {
-        "Name": "Maximale Dateigröße (MB)",
+        "Name": "Maximale Bildgröße (MB)",
         "Hint": "Größere Dateien lehnt Picture Drop ab. 0 = keine Grenze. Foundrys eigener Upload wird dadurch nicht begrenzt."
       },
       "maxEdge": {
         "Name": "Maximale Bildseite (Pixel)",
         "Hint": "Sehr große Bilder können die Browser der Spieler abstürzen lassen. 0 = keine Grenze."
+      },
+      "maxVideoMegabytes": {
+        "Name": "Maximale Videogröße (MB)",
+        "Hint": "Für Videos, etwa Visionen in Echoes of History. 0 = keine Grenze. Server oder Reverse Proxy können enger begrenzen."
       }
     },
     "AskNext": {

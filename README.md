@@ -16,6 +16,9 @@ https://github.com/JezhikLaas/picture-drop/releases/latest/download/module.json
 
 Then enable **Picture Drop** in your world and log in once as GM.
 
+## AI Info
+This module has been developed with the help of Claude Code.
+
 ## Targets
 
 | Drop on | Effect |
@@ -24,9 +27,12 @@ Then enable **Picture Drop** in your world and log in once as GM.
 | Image path field in a dialog (token, scene, tile, ...) | Fills the field; save the dialog as usual. |
 | Token on the canvas (token layer active) | Replaces the image of this one token. |
 | Tile on the canvas (tile layer active) | Replaces the tile image. |
+| Echoes of History sidebar (from 0.10.0), image or video | Creates a vision in that folder and opens it for editing. |
 | Actor, item or scene in the sidebar | Replaces portrait, item image or scene background (initial level). |
 
 Anywhere else the module does nothing, so it can be used next to DFreds Droppables.
+
+Videos (MP4, M4V, WebM, OGV) are only taken by targets which ask for them, with a separate limit of 200 MB.
 
 ## Players
 
@@ -50,6 +56,7 @@ Images keep their metadata, which for photos may include the location.
 | Actors, items | `actors/{subtype}`, `items/{subtype}` | document |
 | Tokens, scenes | `tokens`, `scenes` | document |
 | Tiles, other | `tiles`, `other` | original |
+| Visions (Echoes of History) | `visions` | original |
 
 Placeholders: `{world}`, `{type}`, `{subtype}`, `{folder}`, `{user}`.
 

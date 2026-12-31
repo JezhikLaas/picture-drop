@@ -12,11 +12,11 @@ test("isImage", () => {
   assert.ok(!FileRules.isImage({ name: "x.ogg" }));
 });
 
-test("mayContainImage", () => {
-  assert.ok(FileRules.mayContainImage([{ kind: "file", type: "image/png" }]));
-  assert.ok(FileRules.mayContainImage([{ kind: "file", type: "" }]));
-  assert.ok(!FileRules.mayContainImage([{ kind: "file", type: "audio/ogg" }]));
-  assert.ok(!FileRules.mayContainImage([{ kind: "string", type: "text/plain" }]));
+test("mayContain", () => {
+  assert.ok(FileRules.mayContain([{ kind: "file", type: "image/png" }]));
+  assert.ok(FileRules.mayContain([{ kind: "file", type: "" }]));
+  assert.ok(!FileRules.mayContain([{ kind: "file", type: "audio/ogg" }]));
+  assert.ok(!FileRules.mayContain([{ kind: "string", type: "text/plain" }]));
 });
 
 test("slug and fileName", () => {

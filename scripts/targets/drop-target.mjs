@@ -12,6 +12,9 @@ export class DropTarget {
   /** Document which gets the image, if known. Decides folder and file name. */
   subject = null;
 
+  /** Kinds of files the target takes: "image" and/or "video". */
+  accepts = ["image"];
+
   /** @returns {string|null} The image shown now. */
   get current() {
     return null;

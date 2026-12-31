@@ -8,6 +8,7 @@ import { TokenQuestion } from "./token-question.mjs";
 import { Settings } from "./settings.mjs";
 import { StoragePlanner } from "./storage/storage-planner.mjs";
 import { Uploader } from "./uploader.mjs";
+import { ExternalTargets } from "./external-targets.mjs";
 import { CanvasTarget } from "./targets/canvas-target.mjs";
 import { DirectoryTarget } from "./targets/directory-target.mjs";
 import { FieldTarget } from "./targets/field-target.mjs";
@@ -50,6 +51,8 @@ export class DropController {
   }
 
   #resolve(event) {
+    const external = ExternalTargets.resolve(event);
+    if (external) return external;
     for (const type of DropController.#TARGETS) {
       const target = type.resolve(event);
       if (target) return target;
@@ -63,12 +66,13 @@ export class DropController {
   }
 
   #onOver(event) {
-    if (!this.#isFileDrag(event) || !FileRules.mayContainImage(event.dataTransfer.items)) {
+    if (!this.#isFileDrag(event)) return this.#highlight.clear();
+    const target = this.#resolve(event);
+    // A file the target does not take stays with Foundry and other modules.
+    if (!target || !FileRules.mayContain(event.dataTransfer.items, target.accepts)) {
       return this.#highlight.clear();
     }
-    const target = this.#resolve(event);
-    this.#highlight.show(target?.allowed ? target : null);
-    if (!target) return;
+    this.#highlight.show(target.allowed ? target : null);
     this.#claim(event);
     // Accept even when not allowed, so the drop fires and can explain why. Modifier
     // keys (Shift) may narrow the allowed effects, a mismatch would cancel the drop.
@@ -80,15 +84,19 @@ export class DropController {
     const isFile = this.#isFileDrag(event);
     this.#reset();
     if (!isFile) return;
-    const files = Array.from(event.dataTransfer.files);
-    const allowed = Object.keys(globalThis.CONST?.IMAGE_FILE_EXTENSIONS ?? {});
-    const images = files.filter(f => FileRules.isImage(f, allowed.length ? allowed : DEFAULT_EXTENSIONS));
-    if (!images.length) return;
     const target = this.#resolve(event);
     if (!target) return;
+    const files = Array.from(event.dataTransfer.files).filter(f => DropController.#accepted(f, target.accepts));
+    if (!files.length) return;
     this.#claim(event);
-    if (images.length > 1) ui.notifications.warn("PICTURE_DROP.Warning.OnlyFirst", { localize: true });
-    this.handle(target, images[0], { ask: event.shiftKey || Settings.alwaysAsk });
+    if (files.length > 1) ui.notifications.warn("PICTURE_DROP.Warning.OnlyFirst", { localize: true });
+    this.handle(target, files[0], { ask: event.shiftKey || Settings.alwaysAsk });
+  }
+
+  static #accepted(file, accepts = ["image"]) {
+    if (accepts.includes("video") && FileRules.isVideo(file)) return true;
+    const allowed = Object.keys(globalThis.CONST?.IMAGE_FILE_EXTENSIONS ?? {});
+    return accepts.includes("image") && FileRules.isImage(file, allowed.length ? allowed : DEFAULT_EXTENSIONS);
   }
 
   /**
@@ -119,7 +127,7 @@ export class DropController {
       if (!plan) return;
       const path = await Uploader.upload(file, plan);
       if (choice) await target.applyWithToken(path, choice);
-      else await target.apply(path);
+      else await target.apply(path, file);
       // The stored name is cleaned; the original one is arbitrary text.
       ui.notifications.info(game.i18n.format("PICTURE_DROP.Done", { file: path.split("/").at(-1) }));
     } catch(err) {
