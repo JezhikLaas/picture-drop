@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0
+## 1.0.0
 
 - Other modules can register their own drop targets (`api.registerTarget`).
 - Videos (MP4, M4V, WebM, OGV) for targets which ask for them, with their own size limit (200 MB).
