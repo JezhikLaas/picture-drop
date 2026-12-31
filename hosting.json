@@ -1,0 +1,37 @@
+{
+  "id": "picture-drop",
+  "summary": {
+    "de": "Zieh ein Bild vom Rechner auf ein Porträt, einen Token oder eine Szene, und es ist hochgeladen und zugewiesen. Andere Module wie Echoes of History können eigene Ablageziele anmelden, auch für Videos.",
+    "en": "Drag a picture from your computer onto a portrait, a token or a scene, and it is uploaded and assigned. Other modules such as Echoes of History can add drop targets of their own, for videos too."
+  },
+  "requirements": {
+    "de": "Foundry 14",
+    "en": "Foundry 14"
+  },
+  "announcements": [
+    {
+      "id": "picture-drop-0.3.0",
+      "date": "2026-12-27",
+      "title": {
+        "de": "Neu: Picture Drop",
+        "en": "New: Picture Drop"
+      },
+      "text": {
+        "de": "Bilder landen per Drag & Drop direkt im Spiel, ohne Umweg über die Dateiauswahl.",
+        "en": "Pictures go straight into the game by drag and drop, without the detour through the file picker."
+      }
+    },
+    {
+      "id": "picture-drop-1.0.0",
+      "date": "2026-12-31",
+      "title": {
+        "de": "Picture Drop 1.0: Ziele für andere Module",
+        "en": "Picture Drop 1.0: targets for other modules"
+      },
+      "text": {
+        "de": "Andere Module können eigene Ablageziele anmelden, auch für Videos. Als Erstes nutzt das Echoes of History.",
+        "en": "Other modules can add their own drop targets, for videos too. Echoes of History is the first to use this."
+      }
+    }
+  ]
+}
