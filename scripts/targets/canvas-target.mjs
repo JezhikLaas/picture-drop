@@ -1,3 +1,4 @@
+import { tokenImageChanges } from "../token-image.mjs";
 import { DropTarget } from "./drop-target.mjs";
 
 /**
@@ -23,7 +24,8 @@ export class CanvasTarget extends DropTarget {
   }
 
   async apply(path) {
-    await this.#document.update({ "texture.src": path });
+    const isToken = this.#document.documentName === "Token";
+    await this.#document.update(isToken ? tokenImageChanges(path) : { "texture.src": path });
   }
 
   /**

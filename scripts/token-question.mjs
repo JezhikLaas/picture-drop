@@ -1,3 +1,5 @@
+import { tokenImageChanges } from "./token-image.mjs";
+
 /**
  * Asks whether a new actor portrait should also become the token image.
  */
@@ -42,8 +44,8 @@ export class TokenQuestion {
   static async apply(actor, path, choice) {
     const changes = { img: path };
     if (choice === "both") {
-      if (actor.isToken) await actor.token.update({ "texture.src": path });
-      else changes["prototypeToken.texture.src"] = path;
+      if (actor.isToken) await actor.token.update(tokenImageChanges(path));
+      else changes.prototypeToken = tokenImageChanges(path);
     }
     await actor.update(changes);
   }

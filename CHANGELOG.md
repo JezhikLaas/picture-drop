@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Fix: tokens with a dynamic ring kept showing their old image when the ring had its own subject image. Setting
+  the token image now clears that subject image, so the ring shows the new one.
+
 ## 1.0.0
 
 - Other modules can register their own drop targets (`api.registerTarget`).
